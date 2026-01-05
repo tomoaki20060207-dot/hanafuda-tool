@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎴花合わせ計算ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <div id="start-screen" class="screen active">
+        <h1>🎴花合わせ計算ツール</h1>
+        <div>
+            <a href="https://www.nintendo.com/jp/others/hanafuda_kabufuda/howtoplay/hanaawase/index.html" target="_blank" class="ref-link">
+                ルール参照：任天堂「花合わせ」公式サイト
+            </a>
+        </div>
+        <p>手札の点数と役を計算します。</p>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="showScreen('calc-screen')">計算を始める</button>
+            <br>
+            <button class="btn btn-secondary" onclick="showScreen('rule-screen')">ルールの確認</button>
+        </div>
+    </div>
+
+    <div id="rule-screen" class="screen">
+        <h2>花合わせ ルール・役一覧</h2>
+        <p style="font-size:12px; color:#666;">※任天堂公式サイトの記述を参考にしています。</p>
+        
+        <div class="rule-content">
+            <h3>🎴 点数（カードの種類）</h3>
+            <ul>
+                <li><strong>光 (20点)</strong>：松に鶴、桜に幕、ススキに月、柳に小野道風、桐に鳳凰</li>
+                <li><strong>タネ (10点)</strong>：ウグイス、ホトトギス、八橋、蝶、猪、雁、盃、鹿、燕</li>
+                <li><strong>短 (5点)</strong>：赤短、青短、その他の短冊</li>
+                <li><strong>カス (1点)</strong>：上記以外の札</li>
+            </ul>
+
+            <h3>🀄 出来役（できやく）</h3>
+            <table class="yaku-table">
+                <tr>
+                    <th>役名</th>
+                    <th>点数 (貫)</th>
+                    <th>条件</th>
+                </tr>
+                <tr>
+                    <td>五光 (ごこう)</td>
+                    <td>200</td>
+                    <td>光札 5枚すべて</td>
+                </tr>
+                <tr>
+                    <td>四光 (しこう)</td>
+                    <td>60</td>
+                    <td>光札 4枚 (小野道風を含まない)</td>
+                </tr>
+                <tr>
+                    <td>雨四光 (あめしこう)</td>
+                    <td>40</td>
+                    <td>光札 4枚 (小野道風を含む)</td>
+                </tr>
+                <tr>
+                    <td>三光 (さんこう)</td>
+                    <td>30</td>
+                    <td>光札 3枚 (小野道風を含まない)</td>
+                </tr>
+                <tr>
+                    <td>猪鹿蝶 (いのしかちょう)</td>
+                    <td>20</td>
+                    <td>萩に猪、紅葉に鹿、牡丹に蝶</td>
+                </tr>
+                <tr>
+                    <td>赤短 (あかたん)</td>
+                    <td>40</td>
+                    <td>松・梅・桜の短冊 3枚</td>
+                </tr>
+                <tr>
+                    <td>青短 (あおたん)</td>
+                    <td>40</td>
+                    <td>牡丹・菊・紅葉の短冊 3枚</td>
+                </tr>
+                <tr>
+                    <td>草短 (くさたん)</td>
+                    <td>20</td>
+                    <td>藤・あやめ・萩の短冊 3枚</td>
+                </tr>
+                <tr>
+                    <td>飲み (のみ)</td>
+                    <td>30</td>
+                    <td>桜に幕、菊に盃、ススキに月</td>
+                </tr>
+            </table>
+            <p>※実際の計算では、これらの役の点数に加え、取った札の点数（88点を基準とした差分）が加算されます。</p>
+        </div>
+        <button class="btn btn-secondary" onclick="showScreen('start-screen')">戻る</button>
+    </div>
+
+    <div id="calc-screen" class="screen">
+        <h2>獲得した札を選択</h2>
+        <p style="font-size:12px;">タップして選択してください</p>
+
+        <div id="cards-container"></div>
+
+        <div style="margin-top: 20px;">
+            <button class="btn" onclick="calculateScore()">計算する</button>
+            <button class="btn btn-secondary" onclick="resetSelection()">リセット</button>
+            <br><br>
+            <button class="btn btn-secondary" style="font-size:12px;" onclick="showScreen('start-screen')">タイトルへ戻る</button>
+        </div>
+
+        <div id="result-area">
+            <h3>計算結果</h3>
+            <div id="result-detail"></div>
+            <div class="total-score" id="result-total"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
